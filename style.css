@@ -1,0 +1,729 @@
+:root{
+  --bg0:#07090f;
+  --bg1:#0b1020;
+  --panel:rgba(255,255,255,.06);
+  --panel2:rgba(255,255,255,.09);
+  --text:#e9eefc;
+  --muted:#aeb7e8;
+  --accent:#ff4d4d;
+  --accent2:#7c5cff;
+  --stroke:rgba(255,255,255,.22);
+}
+
+html, body {
+  height: 100%;
+}
+
+body{
+  margin:0;
+  background:
+    radial-gradient(1200px 700px at 15% 10%, rgba(124,92,255,.22), transparent 55%),
+    radial-gradient(900px 600px at 80% 0%, rgba(255,77,77,.18), transparent 45%),
+    linear-gradient(180deg, var(--bg0), var(--bg1));
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+#app{
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+#header{
+  padding: 14px 18px;
+  display:flex;
+  align-items: baseline;
+  gap: 18px;
+  background: rgba(255,255,255,.03);
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+#brand-left{
+  display:flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+#character-controls{
+  display:flex;
+  align-items:flex-start;
+  gap: 12px;
+}
+
+#createCharacterBtn{
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(10, 12, 20, .72);
+  color: var(--text);
+  font-weight: 800;
+  letter-spacing: .2px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+#createCharacterBtn:hover{
+  border-color: rgba(124,92,255,.45);
+}
+
+#createCharacterBtn:disabled{
+  opacity: .75;
+  cursor: not-allowed;
+}
+
+#player-ui{
+  min-width: 210px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(10, 12, 20, .55);
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+#player-money-wrap{
+  color: rgba(174,183,232,.95);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+#player-inventory-wrap{
+  display:flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#player-inventory-title{
+  font-size: 11px;
+  color: rgba(233,238,252,.85);
+  font-weight: 800;
+}
+
+#inventoryList{
+  font-size: 11px;
+  line-height: 1.35;
+  color: rgba(233,238,252,.9);
+  max-height: 140px;
+  overflow:auto;
+  padding-right: 6px;
+}
+
+#header h1{
+  margin:0;
+  font-size: 16px;
+  letter-spacing: .3px;
+}
+
+#status{
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#game-time{
+  color: rgba(233,238,252,.9);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+#travel-controls{
+  margin-left:auto;
+  display:flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.travel-toggle{
+  display:flex;
+  align-items:center;
+  gap: 8px;
+  user-select:none;
+}
+
+#travel-controls input[type="checkbox"]{
+  width: 14px;
+  height: 14px;
+  accent-color: var(--accent2);
+}
+
+#travel-status{
+  color: rgba(174,183,232,.95);
+  font-size: 11px;
+}
+
+#travel-speed{
+  display:flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-left: 22px; /* align under checkbox text */
+}
+
+#travel-speed label{
+  display:flex;
+  gap: 8px;
+  align-items:center;
+}
+
+#travel-speed input[type="range"]{
+  width: 170px;
+  accent-color: var(--accent2);
+}
+
+#controls{
+  margin-left:auto;
+  display:flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#controls label{
+  display:flex;
+  align-items:center;
+  gap: 8px;
+  user-select:none;
+}
+
+#controls input[type="checkbox"]{
+  width: 14px;
+  height: 14px;
+  accent-color: var(--accent2);
+}
+
+#controls-sub{
+  color: rgba(174,183,232,.9);
+  font-size: 11px;
+}
+
+#map-wrap{
+  position: relative;
+  overflow: hidden;
+  /* High-contrast water color. */
+  background: radial-gradient(
+    120% 120% at 15% 10%,
+    rgba(130, 245, 255, .62),
+    rgba(20, 185, 225, .98)
+  );
+}
+
+#map{
+  width: 100%;
+  height: 100%;
+  display:block;
+}
+
+.tooltip{
+  position:absolute;
+  pointer-events:none;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(10, 12, 20, .92);
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 10px 30px rgba(0,0,0,.45);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.2;
+  transform: translate(-50%, calc(-100% - 10px));
+  opacity: 0;
+  transition: opacity .12s ease;
+  white-space: nowrap;
+  max-width: 320px;
+  overflow:hidden;
+  text-overflow: ellipsis;
+}
+
+.tooltip[data-visible="true"]{
+  opacity: 1;
+}
+
+.tooltip--rich{
+  white-space: normal;
+  max-width: min(280px, 92vw);
+  text-align: left;
+  transform: translate(-50%, calc(-100% - 12px));
+}
+
+.tooltip-rich-title{
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.tooltip-rich-sub{
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.tooltip-rich-goods{
+  margin: 0;
+  padding-left: 16px;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.quality-common{
+  color: #ffffff;
+}
+
+.quality-fine{
+  color: #e6c35c;
+}
+
+.quality-masterwork{
+  color: #c084fc;
+}
+
+.good-search-wrap{
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 5;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(10, 12, 20, .92);
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 10px 30px rgba(0,0,0,.45);
+  color: var(--text);
+  font-size: 11px;
+  max-width: min(260px, 88vw);
+}
+
+#good-search-wrap-expensive{
+  top: 114px;
+}
+
+.good-search-label{
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: rgba(174,183,232,.95);
+}
+
+.good-search-wrap input[type="text"]{
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(0,0,0,.25);
+  color: var(--text);
+  font-size: 12px;
+}
+
+.good-search-result{
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: rgba(233, 238, 252, .92);
+}
+
+.dot--search{
+  fill: rgba(128, 128, 128, .96);
+  stroke: rgba(128, 128, 128, .96);
+  stroke-width: 2.4px;
+  filter: none;
+}
+
+.dot--all-cities-highlight{
+  fill: rgba(128, 128, 128, 1) !important;
+  stroke: rgba(128, 128, 128, 1) !important;
+  stroke-width: 2px !important;
+}
+
+.city-detail-panel{
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 5;
+  max-width: min(340px, 92vw);
+  max-height: min(48vh, 420px);
+  overflow: auto;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(10, 12, 20, .94);
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 10px 30px rgba(0,0,0,.45);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.35;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s ease;
+}
+
+.city-detail-panel.city-detail--visible{
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Road event log (last 5 events). */
+#road-event-log{
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 6;
+  width: min(320px, 40vw);
+  max-height: min(240px, 36vh);
+  overflow: auto;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(10, 12, 20, .72);
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+.road-event-log-title{
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .2px;
+  color: rgba(233,238,252,.9);
+  margin-bottom: 8px;
+}
+
+.road-event-log-item{
+  font-size: 11px;
+  line-height: 1.35;
+  color: rgba(233,238,252,.92);
+  padding: 6px 0;
+  border-top: 1px solid rgba(255,255,255,.06);
+}
+.road-event-log-item:first-child{
+  border-top: none;
+}
+
+/* Road event modal (dark themed overlay). */
+.road-event-overlay{
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0,0,0,.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+.road-event-overlay[data-open="true"]{
+  display: flex;
+}
+
+.road-event-modal{
+  width: min(560px, 96vw);
+  border-radius: 16px;
+  background: rgba(10, 12, 20, .96);
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 20px 60px rgba(0,0,0,.55);
+  padding: 16px 16px 14px;
+}
+
+.road-event-title{
+  font-size: 18px;
+  font-weight: 950;
+  letter-spacing: .3px;
+  color: #f6d56c; /* "gold" */
+  margin-bottom: 10px;
+}
+
+.road-event-description{
+  color: rgba(233,238,252,.92);
+  font-size: 12px;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+.road-event-effects{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.road-event-effect{
+  font-size: 12px;
+  line-height: 1.2;
+}
+.road-event-effect--money-pos{ color: rgba(88, 220, 128, .98); }
+.road-event-effect--money-neg{ color: rgba(255, 90, 90, .98); }
+.road-event-effect--gain{ color: rgba(88, 220, 128, .98); }
+.road-event-effect--loss{ color: rgba(255, 90, 90, .98); }
+.road-event-effect--damage{ color: rgba(255, 171, 61, .98); }
+
+.road-event-actions{
+  display: flex;
+  justify-content: flex-end;
+}
+
+.road-event-continue{
+  padding: 9px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(255, 255, 255, .06);
+  color: var(--text);
+  font-weight: 900;
+  cursor: pointer;
+}
+.road-event-continue:hover{
+  border-color: rgba(124,92,255,.55);
+}
+
+.city-detail-title{
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.city-detail-pop{
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.city-detail-roadwarn{
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 77, 77, .12);
+  border: 1px solid rgba(255, 120, 120, .35);
+  color: rgba(255, 210, 200, .95);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.city-detail-goods{
+  margin: 0;
+  padding-left: 18px;
+}
+
+.city-detail-goods li{
+  margin-bottom: 4px;
+}
+
+.good-line-meta{
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.category-dot{
+  vector-effect: non-scaling-stroke;
+  stroke: rgba(0,0,0,.35);
+  stroke-width: .45px;
+  pointer-events: none;
+  /* These are the multi-color category markers next to the main city dot.
+     User asked to remove them while keeping city circles. */
+  display: none;
+}
+
+.dot{
+  fill: rgba(128, 128, 128, .96);
+  stroke: rgba(128, 128, 128, .96);
+  stroke-width: .9px;
+  cursor: pointer;
+  vector-effect: non-scaling-stroke;
+  /* Keep visuals cheap for smooth zoom/pan. */
+  filter: none;
+}
+
+.dot:hover{
+  fill: rgba(128, 128, 128, 1);
+  stroke: rgba(128, 128, 128, 1);
+}
+
+.dot--selected{
+  fill: rgba(128, 128, 128, 1);
+  stroke: rgba(128, 128, 128, 1);
+  stroke-width: 1.4px;
+  filter: none;
+}
+
+.dot--player{
+  fill: rgba(25, 220, 90, 1) !important;
+  stroke: rgba(220, 255, 230, 1) !important;
+  stroke-width: 2px !important;
+  filter: none;
+}
+
+.routes-layer{
+  mix-blend-mode: screen;
+}
+
+.route-line{
+  stroke: rgba(160, 210, 255, .22);
+  stroke-linecap: round;
+  stroke-width: .6px;
+  vector-effect: non-scaling-stroke;
+}
+
+.land-path{
+  fill: none;
+  stroke: rgba(174,183,232,.27);
+  stroke-width: .9px;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  shape-rendering: geometricPrecision;
+}
+
+.road-path{
+  fill: none;
+  stroke-width: .85px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Land routes (inside empire context): warm / earth tones */
+.road-path--land-route{
+  stroke: rgba(200, 165, 95, 0.92);
+}
+
+/* Sea / coastal / ferry / overseas — water travel */
+.road-path--water-route{
+  stroke: rgba(95, 175, 235, 0.88);
+}
+
+/* Island-to-mainland water travel links */
+.road-path--island-water-link{
+  stroke: rgba(20, 70, 155, 0.95);
+  stroke-width: 1.15px;
+  stroke-dasharray: 4 4;
+  opacity: 0.98;
+}
+
+/* Straight-line links from cities missing in Orbis roads to nearest road-network city */
+.road-path.road-path--synthetic{
+  stroke: rgba(210, 175, 115, 0.75);
+  stroke-width: .75px;
+  stroke-dasharray: 5 7;
+  opacity: 0.9;
+}
+
+/* Optional: coastal strait connector (mostly water, respects land — not Orbis sea polylines) */
+.road-path.road-path--synthetic-water{
+  stroke: rgba(110, 185, 235, 0.55);
+  stroke-width: .7px;
+  stroke-dasharray: 4 6;
+  opacity: 0.88;
+}
+
+.city-detail-source{
+  margin: 12px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  font-size: 10px;
+  color: rgba(174,183,232,.55);
+  line-height: 1.35;
+}
+
+.city-detail-source code{
+  font-size: 9px;
+  color: rgba(200, 210, 240, .75);
+}
+
+.route-highlight{
+  fill: none;
+  stroke: #b06b28;
+  stroke-width: 2.6px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.route-layer{
+  pointer-events: none;
+}
+
+.route-traveler-dot{
+  pointer-events: none;
+  fill: rgba(60, 200, 90, .95);
+  stroke: rgba(255, 255, 255, .65);
+  stroke-width: .9px;
+  filter: none;
+}
+
+/* Trade UI inside the city panel. */
+.trade-actions{
+  display:flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.trade-btn{
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(0,0,0,.22);
+  color: rgba(233,238,252,.95);
+  font-size: 11px;
+  font-weight: 800;
+  cursor:pointer;
+}
+
+.trade-btn:hover{
+  border-color: rgba(124,92,255,.45);
+}
+
+.trade-btn:disabled{
+  opacity: .55;
+  cursor:not-allowed;
+}
+
+.trade-btn--buy{
+  border-color: rgba(95, 175, 235, .35);
+}
+.trade-btn--sell{
+  border-color: rgba(60, 200, 90, .35);
+}
+
+/* Land mass (inside AD 117 border); outside this shape = water */
+.empire-land{
+  /* Warm yellow land for strong water-vs-land separation. */
+  fill: rgba(238, 222, 145, 0.99);
+  stroke: none;
+  shape-rendering: geometricPrecision;
+}
+
+.outside-city-land{
+  fill: rgba(238, 222, 145, 0.99);
+  stroke: none;
+  pointer-events: none;
+}
+
+.empire-path{
+  fill: none;
+  stroke: rgba(210, 160, 55, 0.98);
+  stroke-width: 1.45px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  shape-rendering: geometricPrecision;
+}
+
+.labels-layer{
+  pointer-events: none;
+}
+
+.city-label{
+  font-size: 9px;
+  fill: rgba(174,183,232,.85);
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  paint-order: stroke;
+  stroke: rgba(0,0,0,.28);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+#map-hint{
+  position:absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid rgba(255,255,255,.08);
+  color: rgba(233, 238, 252, .9);
+  font-size: 12px;
+}
+

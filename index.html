@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Roman Empire Places Map</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="header">
+        <div id="brand-left">
+          <h1>Places Map</h1>
+          <div id="character-controls" aria-label="Character controls">
+            <button id="createCharacterBtn" type="button">Create Character</button>
+            <div id="player-ui">
+              <div id="player-money-wrap">
+                d.: <span id="playerMoneyValue">—</span>
+              </div>
+              <div id="player-inventory-wrap">
+                <div id="player-inventory-title">Inventory</div>
+                <div id="inventoryList" aria-live="polite">Empty</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="status" aria-live="polite">Loading map data…</div>
+        <div id="game-time" aria-live="polite">Time: 115/01/01/00h (AD)</div>
+        <div id="travel-controls" aria-label="Travel controls">
+          <label class="travel-toggle">
+            <input type="checkbox" id="travelMode" />
+            Travel mode
+          </label>
+          <div id="travel-speed">
+            <label for="travelSpeed" id="travel-speed-label">
+              Speed: <span id="travelSpeedValue">0.5x</span>
+            </label>
+            <input type="range" id="travelSpeed" min="0.2" max="2.5" step="0.1" value="0.5" />
+          </div>
+          <div id="travel-status">Click two cities</div>
+        </div>
+      </div>
+
+      <div id="map-wrap">
+        <svg id="map" role="img" aria-label="Interactive map of places"></svg>
+        <div id="tooltip" class="tooltip" role="tooltip" aria-hidden="true"></div>
+        <div id="good-search-wrap" class="good-search-wrap">
+          <label class="good-search-label" for="good-search">Cheapest city for good</label>
+          <input
+            type="text"
+            id="good-search"
+            list="good-names-list"
+            placeholder="Type a good name…"
+            autocomplete="off"
+          />
+          <datalist id="good-names-list"></datalist>
+          <div id="good-search-result" class="good-search-result" aria-live="polite"></div>
+        </div>
+        <div id="good-search-wrap-expensive" class="good-search-wrap">
+          <label class="good-search-label" for="good-search-expensive">Most expensive city for good</label>
+          <input
+            type="text"
+            id="good-search-expensive"
+            list="good-names-list"
+            placeholder="Type a good name…"
+            autocomplete="off"
+          />
+          <div id="good-search-expensive-result" class="good-search-result" aria-live="polite"></div>
+        </div>
+        <div id="city-detail" class="city-detail-panel" aria-live="polite"></div>
+        <div
+          id="road-event-log"
+          class="road-event-log"
+          aria-label="Recent road events"
+          aria-live="polite"
+        ></div>
+      </div>
+    </div>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+    <script src="./main_orbis.js"></script>
+  </body>
+</html>
+
